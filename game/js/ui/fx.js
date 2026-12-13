@@ -1,7 +1,7 @@
 // Visual effects layered over the stage: floating damage numbers, flying cards, banners, toasts.
 // Everything is positioned in stage units inside #fx, so effects survive the scene re-rendering.
 (function () {
-  var h = SG.dom.h;
+  function h(tag, attrs, children) { return SG.dom.h(tag, attrs, children); }
 
   function layer() { return document.getElementById('fx'); }
 

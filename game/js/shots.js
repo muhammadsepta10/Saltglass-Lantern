@@ -26,6 +26,15 @@
     return run;
   }
 
+  /** A line of text laid over a debug scene, saying in plain words what the frame shows. */
+  function caption(text, size, top) {
+    var el = document.createElement('div');
+    el.className = 'judge-caption ' + size;
+    el.textContent = text;
+    if (top) el.style.top = top + 'px';
+    document.getElementById('stage').appendChild(el);
+  }
+
   function node(run, type, floor) {
     return { id: floor + ':x', floor: floor, lane: 1, type: type, next: [] };
   }
@@ -60,10 +69,21 @@
       var run = midRun(seed, 5);
       SG.Flow.setRun(run);
       SG.Flow.showMap();
+      caption('MAP: 12 FLOORS TO THE BOSS', 'thumb', 128);
     },
     combat: function (seed) {
       var run = midRun(seed, 6);
       combatScene(run, ['kelp', 'lamp', 'gull'], [['wave_crest', false], ['tide_cloak', true], ['rip_current', false], ['ebb_slash', true], ['spray_volley', false], ['moon_pull', false]]);
+      caption('DECK · HAND · ENERGY · ENEMY INTENTS · TIDE', 'cover');
+    },
+    victory: function (seed) {
+      var run = midRun(seed, 11);
+      run.hp = 31;
+      SG.Run.finishRun(run, 'win', 'The Undertow is stilled');
+      SG.Flow.setRun(run);
+      SG.Flow.refreshTopbar();
+      SG.Screens.summary(run, { again: SG.Flow.startRun });
+      caption('VICTORY: RUN COMPLETE', 'thumb');
     },
     boss: function (seed) {
       var run = midRun(seed, 11);

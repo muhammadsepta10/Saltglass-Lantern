@@ -2,7 +2,7 @@
 // bottle event, treasure, run summary, pause and the deck viewer. Each function draws into
 // #scene (or the dark #overlay) and calls back into flow.js with what the keeper chose.
 (function () {
-  var h = SG.dom.h;
+  function h(tag, attrs, children) { return SG.dom.h(tag, attrs, children); }
 
   /** Clear #scene; pages other than the title get a dim lighthouse shore along the bottom. */
   function scene(plain) {

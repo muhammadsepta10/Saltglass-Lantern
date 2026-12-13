@@ -106,9 +106,9 @@
       var flame = el('circle', { cy: -radius - 12, r: 7, fill: '#ffb84a' }, g);
       flame.setAttribute('class', 'halo');
     }
-    if (available) {
-      var label = el('text', { y: radius + 22, 'text-anchor': 'middle', fill: '#ffe0a1', 'font-size': 15, 'font-weight': 700 }, g);
-      label.textContent = r.label;
+    if (available || big) {
+      var label = el('text', { y: radius + 26, 'text-anchor': 'middle', fill: big ? '#ff8a7c' : '#ffe0a1', 'font-size': big ? 24 : 19, 'font-weight': 800 }, g);
+      label.textContent = big ? 'THE UNDERTOW' : r.label;
     }
     var tip = el('title', {}, g);
     tip.textContent = r.label + (node.visited ? ' (visited)' : '');

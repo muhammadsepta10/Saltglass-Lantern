@@ -1,7 +1,7 @@
 // The strip along the top: title, HP, gold, floor, the seed, keepsakes (hover for text) and the
 // Deck / Map / Sound / Pause buttons. It is rebuilt whenever the run changes.
 (function () {
-  var h = SG.dom.h;
+  function h(tag, attrs, children) { return SG.dom.h(tag, attrs, children); }
 
   function chip(kind, iconName, color, text) {
     return h('div', { class: 'chip ' + kind }, [h('span', { html: SG.Art.icon(iconName, color) }), h('span', { text: text })]);

@@ -3,7 +3,7 @@
 // Input: click a card to play it on the selected target, drag it onto any enemy, click an enemy
 // to select it, press End Turn. Keyboard shortcuts come from input.js through the exports.
 (function () {
-  var h = SG.dom.h;
+  function h(tag, attrs, children) { return SG.dom.h(tag, attrs, children); }
 
   var view = null; // { st, onEnd, busy, fresh, els, playFrom }
 
@@ -97,7 +97,7 @@
     var el = h('div', { class: cls, 'data-uid': String(e.uid), onclick: function () { selectEnemy(e.uid); } }, [
       e.phaseName ? h('div', { class: 'phase-tag', text: e.phaseName.toUpperCase() }) : null,
       intentView(st, e),
-      h('div', { class: 'sprite bob', html: SG.Art.enemy(e.art), style: e.tier === 'boss' ? 'width:280px;height:240px;margin-left:-15px' : null }),
+      h('div', { class: 'sprite bob', html: SG.Art.enemy(e.art), style: e.tier === 'boss' ? 'width:340px;height:294px;margin-left:-25px' : null }),
       h('div', { class: 'ename' }, [e.name, e.tier !== 'normal' ? h('small', { text: e.tier.toUpperCase() }) : null]),
       hpBar(e.hp, e.maxHp),
       statusRow(e)

@@ -2,7 +2,7 @@
 // rules text. Used by the hand, rewards, the shop and the deck viewer, so a card always looks
 // the same wherever it appears.
 (function () {
-  var h = SG.dom.h;
+  function h(tag, attrs, children) { return SG.dom.h(tag, attrs, children); }
 
   var KIND_LABEL = { strike: 'STRIKE', guard: 'GUARD', rite: 'RITE' };
 
