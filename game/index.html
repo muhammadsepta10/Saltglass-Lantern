@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltglass Lantern</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- The whole game lives on one 1600x1000 stage that scales to fit the window. -->
+<div id="viewport">
+  <div id="stage" aria-label="Saltglass Lantern, a roguelike deckbuilder">
+    <div id="topbar"></div>
+    <div id="scene"></div>
+    <div id="fx"></div>
+    <div id="overlay" hidden></div>
+    <div id="toast" hidden></div>
+  </div>
+</div>
+<noscript>Saltglass Lantern needs JavaScript.</noscript>
+
+<!-- Plain classic scripts that share the SG namespace (file:// pages cannot load ES modules). -->
+<script src="js/rng.js"></script>
+<script src="js/data/cards.js"></script>
+<script src="js/data/enemies.js"></script>
+<script src="js/data/keepsakes.js"></script>
+<script src="js/data/events.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/map.js"></script>
+<script src="js/run.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/art.js"></script>
+<script src="js/ui/fx.js"></script>
+<script src="js/ui/cardview.js"></script>
+<script src="js/ui/topbar.js"></script>
+<script src="js/ui/combatview.js"></script>
+<script src="js/ui/mapview.js"></script>
+<script src="js/ui/screens.js"></script>
+<script src="js/ui/input.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/shots.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
